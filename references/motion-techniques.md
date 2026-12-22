@@ -29,10 +29,62 @@ Group by moment. Add new entries from each sample; merge duplicates and keep the
 - **Error:** play the input -> loader morph backwards (ring -> arc -> row -> inputs) and give the inputs an error colour.
   Swap the title and helper text in place. No shake.
 
-### In-place text swap [001]
+### Icon grows into its dialog [002]
+- **What:** the icon inside the tapped button gains a tile, and that tile grows and travels to the centre as the dialog.
+  On close, the dialog shrinks onto the element that continues the story (the success ring), not back to nothing.
+- **When:** any modal, sheet or detail view opened from a visible control.
+- **Recipe:** shared element from icon to dialog, ~500ms ease-out; backdrop dims on the same progress; dialog text fades in
+  only when it is nearly full size (~200ms). Close in ~400ms while the page undims.
+
+### Glyph comes alive [002]
+- **What:** a flat line icon turns into a detailed version of itself (smiley glyph -> eyes, lips, face outline -> 3D mesh).
+- **When:** an icon's feature starts running: scan, record, map, voice, camera.
+- **Recipe:** morph the strokes that have a counterpart (~350ms), fade in the extra detail after them. Keep the frame
+  (corner brackets) still so the eye has an anchor.
+
+### Frame closes into the loader [002]
+- **What:** the brackets framing the subject move in, bend and join into one ring, while the subject shrinks and rounds
+  into a sphere inside it.
+- **When:** moving from an active step (scan, crop, upload) to waiting.
+- **Recipe:** ~400ms, both parts together; swap the status label in the same window.
+
+### Loader line becomes the check [002]
+- **What:** a line that is already part of the loader shortens, bends and becomes the check mark, mid-sweep.
+- **When:** success after a loader that contains a stroke. Prefer this to drawing a new check when such a line exists.
+- **Recipe:** let the current sweep reach a usable angle, then morph the line path to the check path (~300ms) while the
+  loader's fill fades. Never stop or reset the loader first. Hold the result ~800ms.
+
+### Artwork collapses into the logo [002]
+- **What:** the screen's decorative art (header ribbons) separates into strands, spirals into the centre and becomes the logo.
+- **When:** once per flow, at a real milestone: signed in, onboarding finished, order placed. Not for routine navigation.
+- **Recipe:** content sheet drops away with a wavy top edge (~650ms); art bends round the centre point and spirals in
+  (~700ms); logo grows out of the spiral still turning, slight oversize then settle (~800ms); wordmark reveals left to
+  right (~200ms). Overlap the stages. Build with canvas/custom paint, WebGL, or Rive/Lottie; a CSS approximation is
+  a rotate + scale + mask on layered SVG ribbons.
+
+### In-place text swap [001] [002]
 - **What:** status text replaces a nearby label in the same spot ("Forgot password?" -> "Sending code...";
   title "Check your email" -> "Checking your code" -> "You're verified").
 - **Recipe:** quick cross-fade (~150-200ms), same position, no layout jump.
+- **Also:** name each real stage ("Scanning" -> "Processing" -> "Unlocked") and remove actions that no longer apply
+  (Cancel goes when the check appears). [002]
+
+---
+
+## Loading and progress
+
+### Scan line that builds [002]
+- **What:** a bright line sweeps over the subject and leaves detail behind it: first pass adds the mesh, second pass
+  fills it with light. Each pass visibly gets somewhere.
+- **When:** scanning, analysing, AI processing, importing, generating.
+- **Recipe:** line and mask share one progress value; reveal the detailed layer with `clip-path` behind the line,
+  ~550ms per pass, short pause between; turn the subject slightly in 3D during the sweep.
+
+### Moon-phase loader [002]
+- **What:** a ring holds a sphere whose lit half sweeps across it, with a bright line at the edge of the light.
+- **When:** short waits in a dark or technical UI, or anywhere a circular shape is already on screen.
+- **Recipe:** fixed ring stroke; edge line is a half-ellipse whose x-radius goes from +r through 0 to -r (~1s per pass);
+  soft gradient fill on the lit side. Resolves well into "Loader line becomes the check".
 
 ---
 
