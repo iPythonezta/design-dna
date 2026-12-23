@@ -5,6 +5,43 @@ Group by moment. Add new entries from each sample; merge duplicates and keep the
 
 ---
 
+## Scene handoffs
+How one scene becomes the next. This is the user's favourite part of the skill, so use these first. [R1]
+
+### Shape opens the next scene [R1]
+- **What:** a shape already on screen (a circle, a button, a badge) grows until it fills the stage, and the next scene is inside it.
+- **When:** changing place, mood or theme; after a click, start from the button that was clicked.
+- **Recipe:** scale the shape to cover (~0.9s, ease-in), and reveal the next scene with `clip-path: circle()` from the same
+  point (~0.9-1.1s, ease-in-out). Let the next scene settle from about 1.12x to 1x scale.
+
+### Words become the thing [R1]
+- **What:** phrases in a sentence get highlighted, fly out and turn into the shapes they describe (flowchart boxes, cards, chips).
+- **When:** explaining an idea, or showing input turning into output.
+- **Recipe:** highlight (~0.3s, 0.18s stagger); move copies to the measured target boxes, changing size, radius and font size
+  (~0.85s, 0.14s stagger); fade in the real shapes on arrival, then draw the connecting lines.
+
+### Land in place [R1]
+- **What:** the finished object shrinks or grows into the exact spot where the next scene needs it (diagram -> preview card on
+  a page; small building -> browser window).
+- **Recipe:** both scenes read the target position and size from the same value; tween to it (~0.95-1s, ease-in-out), then
+  swap to the real element with no visible jump.
+
+### Object on a journey [R1]
+- **What:** one object stays in frame while the world moves past it (a paper through every check, a request through every server).
+- **When:** pipelines, processes, architecture, order tracking.
+- **Recipe:** keep the object centred, pan the world one screen per station (~1.3s, ease-in-out), give the object a small bob
+  while it moves. Each station does something visible to it.
+
+### Push through the screen [R1]
+- **What:** the camera moves toward a screen in the picture, and that screen opens out to become the next scene.
+- **Recipe:** scale the scene to about 1.5x toward the screen (~0.9s, ease-in) while a panel expands from it to full size (~0.8s).
+
+### Window comes apart [R1]
+- **What:** the product window tilts back and separates into its layers, each with a label.
+- **When:** moving from "what it does" to "how it is built".
+
+---
+
 ## State changes
 
 ### Origami fold into icon [001]

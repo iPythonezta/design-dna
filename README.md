@@ -61,10 +61,10 @@ skill the same way a sample does.
 
 | File / folder | What it holds |
 |---|---|
-| `SKILL.md` | The skill Claude reads first: principles, default timings, how to build in each medium (web, apps, Figma, slides), things to never do. |
+| `SKILL.md` | The skill Claude reads first: the continuous-motion signature, principles, artwork, default timings, how to build in each medium (web, apps, Figma, slides), things to never do. |
 | `references/motion-techniques.md` | Animation techniques grouped by moment (state changes, entrances, micro-interactions), each with when to use it and a recipe. |
 | `references/visual-styles.md` | Looks to pick from or blend: colour, type, shapes, layout. |
-| `analysis/` | One detailed note per sample: source link, what you liked, frame-by-frame timeline. Techniques cite these as `[001]`, `[002]`... |
+| `analysis/` | One detailed note per sample: source link, what you liked, frame-by-frame timeline. Techniques cite these as `[001]`, `[002]`... Reviews of finished work made with the skill are `[R1]`, `[R2]`... |
 | `samples/` | Downloaded sample files. Videos are git-ignored (too large); each analysis note keeps the source link. |
 
 ---

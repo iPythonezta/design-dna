@@ -9,6 +9,20 @@ An all-in-one front-end playbook. Every sample the user sends adds its best idea
 unrelated, so this is a **library to pick from**, not one fixed style. Mix techniques and styles from
 different samples when it serves the brief.
 
+## The signature: continuous motion (top priority)
+The user has confirmed this is what they value most, in their own words: "things continue changing into the other". [R1]
+Protect it when time or scope is tight; cut decoration first.
+
+- **Every scene or state change is a handoff.** Something on screen becomes, opens or carries into the next thing.
+- **Plan the handoffs before building.** For each change write one line: *what leaves -> what it becomes*. If a line
+  says "fade" or "wipe", look for a better link: a shared shape, object, position, colour or camera move.
+- **Carry a thread through the whole piece:** a character, an object or a shape that the viewer can follow from start to end.
+- **Make the change mean something.** The best handoffs explain the idea (a sentence's words become the flowchart).
+- **Vary them.** Do not use one transition for every scene.
+
+Reference: the FlowMind presentation. Its handoffs, with timings, are in `analysis/R1-presentations-review.md`; recipes
+are under "Scene handoffs" in `references/motion-techniques.md`.
+
 ## How to use this skill
 1. Read the **Principles** below. They apply to every job.
 2. Pick techniques from `references/motion-techniques.md` that fit the moments in the brief
@@ -36,6 +50,14 @@ different samples when it serves the brief.
   bring the pieces together into one calm final shape. [001]
 - **Save the big moment.** Keep the flow quiet and contained, then spend one full-screen flourish on the real milestone. [002]
 
+## Artwork
+Supports the motion; it does not replace it. [R1]
+- **Start from what the product already has:** mascot, illustrations, logo shapes, real screens, real objects. Look at its
+  website and repo first. If it has a character, use it and let it react to what happens.
+- **If it has little,** draw a few things that belong to its story (the person, their desk, the object being handled) in one
+  consistent flat style, using the product's colours.
+- **Draw things so they can move and change:** separate layers, simple shapes that can become the next shape.
+
 ## Default timing (when nothing more specific applies)
 - Exit / clear secondary content: ~250ms, fade.
 - Main morph or transition: ~450-550ms, smooth ease-out with a slight settle at the end (no big bounce).
@@ -54,11 +76,15 @@ different samples when it serves the brief.
 - **Figma:** build each state as a frame, keep layer names identical across frames so Smart Animate morphs them;
   use "Smart animate" with ease-out ~500ms; show micro-interactions as component variants with interactions.
 - **Presentations:** carry one element across slides and morph it (Keynote Magic Move / PowerPoint Morph /
-  Figma Slides Smart Animate) instead of slide transitions; stagger bullet entrances.
+  Figma Slides Smart Animate) instead of slide transitions; stagger bullet entrances. For an animated HTML deck, build it
+  as one film: a single seekable GSAP timeline with stops where the presenter clicks, so motion can run across scene
+  boundaries. Follow one person's story, then keep the technical half moving the same way (follow one request with the
+  camera) instead of switching to static diagrams. [R1]
 
 ## Never do
 - Stock spinners when UI on screen could become the loader. [001]
 - Shake/flash error animations. [001]
 - Hard cuts between steps of one flow. [001]
+- The same wipe or fade between every scene. [R1]
 - Dialogs that pop up from nowhere when a visible control opened them. [002]
 - Freezing or resetting a loader before showing success. [002]
