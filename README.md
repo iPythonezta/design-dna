@@ -17,13 +17,17 @@ presentations.
 <a href="media/with-vs-without.mp4"><img src="media/with-vs-without.webp" alt="Two animated presentations playing side by side. Left: made without design-dna. Right: made with it." width="100%"></a>
 
 Two separate Claude Opus 5.6 sessions got the same project and the same request: *make an animated presentation about
-it*. One had this skill, one didn't. Watch what happens **between** scenes on the right.
+it*. Only the one on the right had this skill. Watch what happens **between** scenes: the robot's eyes become the logo, the
+group chats fold into a table, the ride's details follow it onto the road.
 
-**[Download the full comparison (2 min, 6 MB)](media/with-vs-without.mp4)** · [Prompt, source and limits](demos/nustconnect-with-vs-without/)
+<sub>One pair of unfinished drafts, not a benchmark. [See the prompt, the source and how it was
+made](demos/nustconnect-with-vs-without/).</sub>
 
-> **Read this as an example, not a benchmark.** It is one pair, both are unfinished drafts, and the author picked the
-> favourite after guessing which one used the skill. The deck without the skill has lovely artwork of its own; the
-> thing to compare is the motion.
+### The whole design-dna deck
+
+<a href="media/nustconnect.mp4"><img src="media/nustconnect.webp" alt="The full presentation made with design-dna, from the robot opening its eyes to the last scene." width="100%"></a>
+
+**Downloads:** [this deck (2 min)](media/nustconnect.mp4) · [both decks side by side (2 min)](media/with-vs-without.mp4)
 
 ## Showcase: FlowMind
 
