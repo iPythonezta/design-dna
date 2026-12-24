@@ -40,7 +40,20 @@ The flowchart shrinks into the product's home page. The app window tilts back an
 
 ## Install
 
-The skill is this repository. Clone it into Claude's skills folder:
+```bash
+npx skills add iPythonezta/design-dna -g -a claude-code
+```
+
+Start a new Claude Code session. That's it: Claude loads the skill whenever you ask for design or animation work.
+
+- **Only in one project:** leave out `-g` and run it in that project's folder.
+- **Another agent:** leave out `-a claude-code` to choose from a list.
+- **Update later:** `npx skills update design-dna -g`
+
+<details>
+<summary>Install with git instead</summary>
+
+Best if you want to [teach it your own taste](#teach-it-your-taste) and keep your changes in git.
 
 **macOS / Linux**
 ```bash
@@ -52,8 +65,9 @@ git clone https://github.com/iPythonezta/design-dna.git ~/.claude/skills/design-
 git clone https://github.com/iPythonezta/design-dna.git "$HOME\.claude\skills\design-dna"
 ```
 
-Start a new Claude Code session. That's it: Claude loads the skill whenever you ask for design or animation work. Run
-`git pull` in that folder to update.
+Run `git pull` in that folder to update.
+
+</details>
 
 ## Use it
 
