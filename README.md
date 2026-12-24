@@ -7,6 +7,8 @@
 Give it samples of design you love. It learns the techniques and uses them in your websites, apps, Figma files and
 presentations.
 
+[![Page views](https://hits.sh/github.com/iPythonezta/design-dna.svg?label=views&color=14b8a6)](https://hits.sh/github.com/iPythonezta/design-dna/)
+
 [See the difference](#same-prompt-with-and-without) · [Install](#install) · [What it knows](#what-it-knows) ·
 [Teach it your taste](#teach-it-your-taste)
 
