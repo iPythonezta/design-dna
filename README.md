@@ -1,106 +1,113 @@
+<div align="center">
+
 # design-dna
 
-A personal, all-in-one front-end skill for Claude. It is built from samples you collect (Instagram reels,
-websites, screenshots, HTML files). Claude takes the best ideas from each sample and merges them into one
-playbook. It uses that playbook whenever it designs or animates something for you: websites, app UI,
-Figma designs and presentations.
+**A Claude skill that makes things turn into each other, instead of fading from one screen to the next.**
 
----
+Give it samples of design you love. It learns the techniques and uses them in your websites, apps, Figma files and
+presentations.
 
-## Using the skill
+[See the difference](#same-prompt-with-and-without) · [Install](#install) · [What it knows](#what-it-knows) ·
+[Teach it your taste](#teach-it-your-taste)
 
-### It loads by itself
-The skill is installed globally, so Claude Code loads it automatically in **any project** whenever you ask for
-design or animation work. You do not need to mention it. For example:
+</div>
 
-- "Build me a landing page for my app."
-- "Animate this login screen."
-- "Design an onboarding flow in Figma."
-- "Make a pitch deck for this idea."
+## Same prompt, with and without
 
-### Call it directly
-To be sure it is used, type the slash command or name it:
+<a href="media/with-vs-without.mp4"><img src="media/with-vs-without.webp" alt="Two animated presentations playing side by side. Left: made without design-dna. Right: made with it." width="100%"></a>
 
+Two separate Claude Opus 5.6 sessions got the same project and the same request: *make an animated presentation about
+it*. One had this skill, one didn't. Watch what happens **between** scenes on the right.
+
+**[Download the full comparison (2 min, 6 MB)](media/with-vs-without.mp4)** · [Prompt, source and limits](demos/nustconnect-with-vs-without/)
+
+> **Read this as an example, not a benchmark.** It is one pair, both are unfinished drafts, and the author picked the
+> favourite after guessing which one used the skill. The deck without the skill has lovely artwork of its own; the
+> thing to compare is the motion.
+
+## Showcase: FlowMind
+
+<a href="media/flowmind.mp4"><img src="media/flowmind.webp" alt="A laptop screen opens into a whiteboard, the words of a sentence turn into a flowchart, and an app window splits into its layers." width="100%"></a>
+
+A course presentation made with design-dna: one HTML file, no video editor. A sentence's own words become the flowchart.
+The flowchart shrinks into the product's home page. The app window tilts back and comes apart into its tech stack.
+
+**[Download the full video, with sound (2:42, 8 MB)](media/flowmind.mp4)**
+
+## Install
+
+The skill is this repository. Clone it into Claude's skills folder:
+
+**macOS / Linux**
+```bash
+git clone https://github.com/iPythonezta/design-dna.git ~/.claude/skills/design-dna
 ```
-/design-dna
+
+**Windows (PowerShell)**
+```powershell
+git clone https://github.com/iPythonezta/design-dna.git "$HOME\.claude\skills\design-dna"
 ```
-or write: *"Use my design-dna skill to ..."*
 
-### Steer it
-The skill is a library, so you can ask for specific pieces:
+Start a new Claude Code session. That's it: Claude loads the skill whenever you ask for design or animation work. Run
+`git pull` in that folder to update.
 
-- "Use the **Airy Indigo** style." (looks live in `references/visual-styles.md`)
-- "Make the loader from the **inputs become the loader** technique." (techniques live in `references/motion-techniques.md`)
-- "Mix the motion from sample 001 with a dark style."
+## Use it
 
-If the project already has its own design system, Claude keeps that look and still applies the skill's
-principles and motion techniques.
+Ask for what you want, or call it by name with `/design-dna`:
 
----
+- "Build a landing page for my app."
+- "Make an animated presentation about this project. Follow one user through it."
+- "/design-dna Animate this checkout. Use the *inputs become the loader* technique."
+- "Design an onboarding flow in Figma, in the *Airy Indigo* style."
 
-## Teaching it new things
+If your project already has a design system, Claude keeps that look and applies only the motion and principles.
 
-1. **Send a sample in the chat:** an Instagram reel link, a website URL, a screenshot or an HTML file.
-2. **Say what you like about it**, even in a few words ("the scroll effect", "the colours", "the whole concept").
-   Say what you don't like too.
-3. Claude studies it (reels frame by frame, websites in the browser to read real timings and styles), then:
-   - writes a note in `analysis/` (for example `analysis/001-otp-morph-flow.md`),
-   - adds the best techniques and looks to `references/`,
-   - updates the principles in `SKILL.md` if the sample teaches something general,
-   - commits and pushes the change to GitHub.
+## What it knows
 
-Samples do not need to be related. Each one adds to the library; when two samples cover the same idea,
-the better version is kept.
+**One rule above all: every change is a handoff.** Before building, Claude writes down *what leaves* and *what it becomes*.
+If the answer is "fade" or "wipe", it has to look for something better.
 
-**Correcting it:** if Claude builds something that misses, say what is wrong. That feedback goes into the
-skill the same way a sample does.
+| Moment | Some of the techniques |
+|---|---|
+| Changing scene | A shape on screen opens the next scene · words become the thing they describe · the camera pushes through a screen |
+| Opening something | An icon grows into its own dialog |
+| Waiting | The form's inputs become the loader · a scan line that adds detail with every pass |
+| Success and error | The loader's line bends into the check mark · errors play the motion backwards |
+| Small details | Digits that roll like an odometer · a focus ring that glides between fields |
 
----
+Each technique has a recipe with timings, in [`references/motion-techniques.md`](references/motion-techniques.md). Looks to
+pick from are in [`references/visual-styles.md`](references/visual-styles.md). There are build notes for the web, mobile
+apps, Figma and presentations in [`SKILL.md`](SKILL.md).
+
+## Teach it your taste
+
+The skill ships with my taste. Make it yours:
+
+1. **Send Claude a sample:** a video, a website, a screenshot or an HTML file. Say what you like about it.
+2. **Ask it to add the sample to design-dna.** It studies the sample, writes a note in `analysis/`, and adds the best
+   techniques to `references/`.
+3. **Correct it.** If something it builds misses, say why, and ask it to remember that in the skill.
+
+Samples don't have to match each other. Every technique links back to the sample it came from, such as `[001]`, so you can
+remove the ones you don't like.
 
 ## What's inside
 
-| File / folder | What it holds |
-|---|---|
-| `SKILL.md` | The skill Claude reads first: the continuous-motion signature, principles, artwork, default timings, how to build in each medium (web, apps, Figma, slides), things to never do. |
-| `references/motion-techniques.md` | Animation techniques grouped by moment (state changes, entrances, micro-interactions), each with when to use it and a recipe. |
-| `references/visual-styles.md` | Looks to pick from or blend: colour, type, shapes, layout. |
-| `analysis/` | One detailed note per sample: source link, what you liked, frame-by-frame timeline. Techniques cite these as `[001]`, `[002]`... Reviews of finished work made with the skill are `[R1]`, `[R2]`... |
-| `samples/` | Downloaded sample files. Videos are git-ignored (too large); each analysis note keeps the source link. |
-
----
-
-## Versions
-
-Every change is a git commit on GitHub (`iPythonezta/design-dna`, private), so you can compare or go back.
-
-```bash
-git log --oneline              # list all versions
-git show <commit>              # see what one change did
-git diff <old> <new> -- SKILL.md   # compare two versions of the skill
-git revert <commit>            # undo one change, keeping history
+```
+SKILL.md        what Claude reads first: the main rule, principles, timings, notes for each medium
+references/     the technique and style libraries
+analysis/       one note per sample, with a frame-by-frame timeline
+demos/          the comparison above, with both decks' source
+media/          the videos on this page
 ```
 
-Or ask Claude: *"Show me how the skill changed since last week"* / *"Undo the last change to the skill."*
+## Credits
 
----
+The first two samples are app animations by [@dailyflutterui_2001](https://www.instagram.com/dailyflutterui_2001/) on
+Instagram: [the code verification flow](https://www.instagram.com/p/DhKTclVJY2y/) and
+[the Face ID unlock](https://www.instagram.com/reel/DhM9DDxJVZB/). The notes describe how they move; the videos themselves
+are not included.
 
-## Installing on another machine
+## License
 
-The skill must sit in Claude's skills folder. Clone the repo and link it there.
-
-**Windows (PowerShell):**
-```powershell
-git clone https://github.com/iPythonezta/design-dna.git "D:\Utilities\Claude Skills\design-dna"
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\design-dna" -Target "D:\Utilities\Claude Skills\design-dna"
-```
-
-**macOS / Linux:**
-```bash
-git clone https://github.com/iPythonezta/design-dna.git ~/code/design-dna
-ln -s ~/code/design-dna ~/.claude/skills/design-dna
-```
-
-Start a new Claude Code session afterwards; the skill shows up as `/design-dna`.
-
-**Claude apps (claude.ai / desktop):** zip the folder so `SKILL.md` is at the top level of the zip, then
-upload it under Settings > Capabilities > Skills.
+[MIT](LICENSE)
